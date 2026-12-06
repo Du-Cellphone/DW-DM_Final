@@ -4,7 +4,7 @@
 
 ## 环境
 
-分析和复核最少需要 **Python 3.11**。项目开发使用的 `.venv` 是 CPython 3.14.2。组员和教师可以用自己已安装的兼容版本创建环境，以下为 Windows PowerShell 在项目根目录运行的示例。
+分析和复核最少需要 **Python 3.11**。项目开发使用的 `.venv` 是 CPython 3.14.2。已在 Windows x64 上用 3.11.0、3.12.14、3.13.1、3.14.2 跑完原始数据分析和独立复核。组员和教师可以用自己已安装的兼容版本创建环境，以下为 Windows PowerShell 在项目根目录运行的示例。
 
 ```powershell
 python --version
