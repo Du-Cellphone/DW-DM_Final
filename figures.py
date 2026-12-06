@@ -1,5 +1,9 @@
 """将本次运行的表格绘制成供报告使用的独立 PNG。"""
 import os
+from code import InteractiveConsole
+from contextlib import redirect_stdout
+from io import StringIO
+import json
 from pathlib import Path
 
 os.environ.setdefault("MPLCONFIGDIR", str(Path(__file__).resolve().parent / ".cache" / "matplotlib"))
@@ -131,15 +135,21 @@ def make_figures(out: Path, summary):
     ax.legend(frameon=False,loc="upper left",fontsize=8)
     save(fig,folder,"holdout.png")
 
-    # 从当次计算汇总生成报告中的程序输出摘录，完整原值可在 summary.json 中复查。
-    fig,ax=plt.subplots(figsize=(9,1.9))
+    # 执行交互式查询并捕获真实回显；用于模板要求的程序结果图示。
+    console = InteractiveConsole({"s": json.loads((out/"summary.json").read_text(encoding="utf-8"))})
+    transcript = StringIO()
+    with redirect_stdout(transcript):
+        for command in (
+            "s['quality']['raw_rows'], s['quality']['clean_rows']",
+            "s['baskets']['baskets'], s['baskets']['rules']",
+            "s['clusters']['n_customers'], s['clusters']['selected_k']",
+        ):
+            print(">>> " + command)
+            console.push(command)
+    fig,ax=plt.subplots(figsize=(9,2.15))
     ax.set_facecolor("#f0f4f5")
-    rows=[("read_source → audit",f'{q["raw_rows"]:,} 行 → {q["clean_rows"]:,} 行'),
-          ("analyze_baskets",f'{b["baskets"]:,} 张发票 · {b["rules"]:,} 条规则'),
-          ("analyze_customers",f'{c["n_customers"]:,} 名训练客户 · K = {c["selected_k"]}')]
-    ax.set(xlim=(0,1),ylim=(0,3.25),xticks=[],yticks=[])
-    for i,(key,val) in enumerate(rows):
-        ax.text(.035,2.65-i,key,fontsize=12,color=INK,va="center",weight="bold")
-        ax.text(.48,2.65-i,val,fontsize=12,color=TEAL,va="center")
+    ax.set(xlim=(0,1),ylim=(0,1),xticks=[],yticks=[])
+    ax.text(.035,.9,transcript.getvalue().rstrip(),va="top",ha="left",linespacing=1.24,
+            fontsize=11,family="DejaVu Sans Mono",color=INK)
     for spine in ax.spines.values(): spine.set_visible(False)
     save(fig,folder,"run_evidence.png")
