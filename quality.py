@@ -60,6 +60,16 @@ def audit(raw, out: Path):
                          for name, mask in flags.items()]), out, "quality_flags.csv")
     export(admin, out, "admin_codes.csv")
     export(raw.head(6), out, "raw_sample.csv")
+    # 比较纳入与未纳入客户建模的订单，判断匿名缺失可能带来的代表性差异。
+    orders = clean.assign(has_id=clean.CustomerID.notna(), line_gbp=clean.Quantity*clean.UnitPrice)
+    orders = orders.groupby("InvoiceNo").agg(any_id=("has_id","any"), all_ids=("has_id","all"),
+                                             products=("StockCode","nunique"), gross=("line_gbp","sum"))
+    order_type = orders["all_ids"].map({True:"具名", False:"匿名"})
+    order_type.loc[orders.any_id & ~orders.all_ids] = "部分具名"
+    coverage = orders.groupby(order_type.rename("customer_id_status")).agg(
+        invoices=("gross","size"), median_distinct_products=("products","median"),
+        median_order_gbp=("gross","median"), total_gross_gbp=("gross","sum"))
+    export(coverage.reset_index(), out, "customer_id_coverage.csv")
     distribution = raw[["Quantity", "UnitPrice"]].describe(percentiles=[.01,.25,.5,.75,.99]).T.rename_axis("field").reset_index()
     export(distribution, out, "raw_numeric_distribution.csv")
 
