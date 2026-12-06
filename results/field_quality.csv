@@ -1,0 +1,9 @@
+﻿field,missing,missing_rate,unique,clean_missing,clean_missing_rate
+InvoiceNo,0,0,25900,0,0
+StockCode,0,0,4070,0,0
+Description,1454,0.002683107311,4223,0,0
+Quantity,0,0,722,0,0
+InvoiceDate,0,0,23260,0,0
+UnitPrice,0,0,1630,0,0
+CustomerID,135080,0.2492669433,4372,131387,0.2514391243
+Country,0,0,38,0,0
