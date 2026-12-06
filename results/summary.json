@@ -1,0 +1,240 @@
+{
+  "quality": {
+    "raw_rows": 541909,
+    "fields": 8,
+    "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "start_date": "2010-12-01",
+    "end_date": "2011-12-09",
+    "raw_customers": 4372,
+    "raw_invoices": 25900,
+    "unique_stock_codes": 4070,
+    "missing_customer": 135080,
+    "missing_description": 1454,
+    "exact_duplicates": 5268,
+    "reference_rows": 530104,
+    "reference_invoices": 19960,
+    "reference_customers": 4338,
+    "clean_rows": 522540,
+    "clean_invoices": 19773,
+    "clean_customers": 4334,
+    "known_rows": 391153,
+    "known_invoices": 18402,
+    "admin_rows_removed": 2343,
+    "duplicate_rows_removed": 5221,
+    "gross_amount_gbp": 10247219.32,
+    "gross_before_dedup_gbp": 10271433.06
+  },
+  "baskets": {
+    "baskets": 19773,
+    "multi_item_baskets": 18273,
+    "products": 3908,
+    "rules": 121,
+    "min_support": 0.01,
+    "min_confidence": 0.6,
+    "sensitivity": [
+      {
+        "min_support": 0.01,
+        "min_confidence": 0.6,
+        "min_joint_count": 198,
+        "rules_before_lift": 121,
+        "rules_after_lift_gt_1": 121
+      },
+      {
+        "min_support": 0.01,
+        "min_confidence": 0.9,
+        "min_joint_count": 198,
+        "rules_before_lift": 4,
+        "rules_after_lift_gt_1": 4
+      },
+      {
+        "min_support": 0.02,
+        "min_confidence": 0.6,
+        "min_joint_count": 396,
+        "rules_before_lift": 23,
+        "rules_after_lift_gt_1": 23
+      },
+      {
+        "min_support": 0.02,
+        "min_confidence": 0.9,
+        "min_joint_count": 396,
+        "rules_before_lift": 0,
+        "rules_after_lift_gt_1": 0
+      },
+      {
+        "min_support": 0.2,
+        "min_confidence": 0.6,
+        "min_joint_count": 3955,
+        "rules_before_lift": 0,
+        "rules_after_lift_gt_1": 0
+      },
+      {
+        "min_support": 0.2,
+        "min_confidence": 0.9,
+        "min_joint_count": 3955,
+        "rules_before_lift": 0,
+        "rules_after_lift_gt_1": 0
+      }
+    ],
+    "tea_example": {
+      "antecedent": "22697",
+      "antecedent_name": "GREEN REGENCY TEACUP AND SAUCER",
+      "consequent": "22699",
+      "consequent_name": "ROSES REGENCY TEACUP AND SAUCER",
+      "baskets": 19773,
+      "antecedent_count": 1013,
+      "consequent_count": 1065,
+      "joint_count": 767,
+      "antecedent_support": 0.05123147726698023,
+      "consequent_support": 0.053861326050675166,
+      "support": 0.03879026955950033,
+      "confidence": 0.7571569595261599,
+      "lift": 14.057525409118085
+    },
+    "holdout_start": "2011-11-10",
+    "holdout_end": "2011-12-09",
+    "train_baskets": 16982,
+    "holdout_baskets": 2791,
+    "cross_boundary_baskets_excluded": 0,
+    "train_rules": 123,
+    "holdout_rules_passing": 50,
+    "holdout_rules_with_antecedent": 121
+  },
+  "clusters": {
+    "train_start": "2010-12-01",
+    "history_end": "2011-11-09",
+    "recency_reference": "2011-11-10",
+    "holdout_start": "2011-11-10",
+    "holdout_end": "2011-12-09",
+    "n_training_lines": 328400,
+    "n_training_invoices": 15733,
+    "n_customers": 4082,
+    "n_holdout_identified_customers": 1627,
+    "n_holdout_new_customers": 252,
+    "n_repurchasers": 1375,
+    "holdout_rate": 0.3368446839784419,
+    "chi_square": {
+      "statistic": 511.7953474732251,
+      "df": 1,
+      "p_value": 2.5798817127757288e-113,
+      "cramers_v": 0.3540883732334272,
+      "min_expected": 505.60387065164133
+    },
+    "winsorized_99_ari": 0.9716389498082717,
+    "current_customers": 4334,
+    "current_new_customers": 252,
+    "current_reference": "2011-12-10",
+    "selected_k": 2,
+    "silhouette": 0.42103441378795076,
+    "k_candidates": [
+      {
+        "k": 2,
+        "silhouette": 0.42103441378795076,
+        "inertia": 6411.332611090813,
+        "smallest_cluster_n": 1501,
+        "selected": true
+      },
+      {
+        "k": 3,
+        "silhouette": 0.3301575102143889,
+        "inertia": 4844.181342758348,
+        "smallest_cluster_n": 721,
+        "selected": false
+      },
+      {
+        "k": 4,
+        "silhouette": 0.3489623647286683,
+        "inertia": 3772.020685425945,
+        "smallest_cluster_n": 576,
+        "selected": false
+      },
+      {
+        "k": 5,
+        "silhouette": 0.3235981627867223,
+        "inertia": 3194.5101497441347,
+        "smallest_cluster_n": 268,
+        "selected": false
+      },
+      {
+        "k": 6,
+        "silhouette": 0.3252629637516299,
+        "inertia": 2741.3507368815362,
+        "smallest_cluster_n": 320,
+        "selected": false
+      }
+    ],
+    "profiles": [
+      {
+        "cluster": 1,
+        "customers": 2581,
+        "share": 0.6322880940715335,
+        "recency_days_center": 85.72098741264074,
+        "frequency_center": 1.4631522819058431,
+        "monetary_gbp_center": 340.1157697752678,
+        "recency_days_mean": 130.8082138705928,
+        "frequency_mean": 1.5753583882216196,
+        "monetary_gbp_mean": 476.59154668733044,
+        "recency_days_median": 109.0,
+        "frequency_median": 1.0,
+        "monetary_gbp_median": 344.14
+      },
+      {
+        "cluster": 2,
+        "customers": 1501,
+        "share": 0.3677119059284664,
+        "recency_days_center": 15.982379246001212,
+        "frequency_center": 5.934709326212776,
+        "monetary_gbp_center": 2121.3507415015706,
+        "recency_days_mean": 28.639573617588276,
+        "frequency_mean": 7.772818121252499,
+        "monetary_gbp_mean": 4137.176463024651,
+        "recency_days_median": 17.0,
+        "frequency_median": 5.0,
+        "monetary_gbp_median": 1905.8400000000001
+      }
+    ],
+    "validation": [
+      {
+        "cluster": 1,
+        "customers": 2581,
+        "repurchasers": 540,
+        "repurchase_rate": 0.20922123208058893,
+        "ci_low": 0.19396686101886923,
+        "ci_high": 0.22533988412873646
+      },
+      {
+        "cluster": 2,
+        "customers": 1501,
+        "repurchasers": 835,
+        "repurchase_rate": 0.5562958027981346,
+        "ci_low": 0.5310500270528171,
+        "ci_high": 0.5812541622087155
+      }
+    ],
+    "manual_check": {
+      "CustomerID": "12356",
+      "recency_days": 216,
+      "frequency": 2,
+      "monetary_gbp": 2429.08,
+      "invoices": [
+        {
+          "InvoiceNo": "541430",
+          "date": "2011-01-18",
+          "gbp": 1947.6200000000001
+        },
+        {
+          "InvoiceNo": "549435",
+          "date": "2011-04-08",
+          "gbp": 481.46000000000004
+        }
+      ]
+    }
+  },
+  "cross_sell": {
+    "antecedent": "22697",
+    "consequent": "22699",
+    "eligible": 55,
+    "buyers_next30d": 0,
+    "training_confidence": 0.7596471885336273,
+    "holdout_confidence": 0.7358490566037735
+  }
+}
