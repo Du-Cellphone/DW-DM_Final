@@ -1,0 +1,7 @@
+﻿min_support,min_confidence,min_joint_count,rules_before_lift,rules_after_lift_gt_1
+0.01,0.6,198,121,121
+0.01,0.9,198,4,4
+0.02,0.6,396,23,23
+0.02,0.9,396,0,0
+0.2,0.6,3955,0,0
+0.2,0.9,3955,0,0
