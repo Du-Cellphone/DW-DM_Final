@@ -1,4 +1,4 @@
-"""将本次运行的表格绘制成供报告使用的独立 PNG。"""
+"""将分析结果与可复算的查询输出保存为独立 PNG。"""
 import os
 from code import InteractiveConsole
 from contextlib import redirect_stdout
@@ -135,7 +135,7 @@ def make_figures(out: Path, summary):
     ax.legend(frameon=False,loc="upper left",fontsize=8)
     save(fig,folder,"holdout.png")
 
-    # 执行交互式查询并捕获真实回显；用于模板要求的程序结果图示。
+    # 记录实际查询回显，方便对照本次汇总值。
     console = InteractiveConsole({"s": json.loads((out/"summary.json").read_text(encoding="utf-8"))})
     transcript = StringIO()
     with redirect_stdout(transcript):
